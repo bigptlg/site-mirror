@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0d12">
+  <title>SiteMirror — Arquivo de sites</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="SiteMirror início">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>site<span class="brand-light">mirror</span></span>
+        <span class="version">1.0.1</span>
+      </a>
+      <div class="topbar-right"><span class="local-indicator"><i></i> Execução local</span><span class="topbar-divider"></span><span class="topbar-label">Website archiver</span></div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span class="eyebrow-line"></span> ARQUIVO WEB · NODE.JS</div>
+        <h1>Guarda um site.<br><span>Leva-o contigo.</span></h1>
+        <p class="hero-copy">Cria uma cópia local de páginas e sites públicos, incluindo os recursos necessários para os consultar offline.</p>
+      </section>
+
+      <section class="workspace">
+        <div class="panel panel-main">
+          <div class="panel-heading">
+            <div><span class="step-label">01 / ORIGEM</span><h2>Que endereço vamos guardar?</h2></div>
+            <span class="panel-icon">↗</span>
+          </div>
+          <form id="clone-form">
+            <label class="field-label" for="site-url">URL do site</label>
+            <div class="url-field">
+              <span class="url-prefix">https://</span>
+              <input id="site-url" name="url" type="text" inputmode="url" placeholder="https://exemplo.com ou exemplo.com" required autocomplete="url" spellcheck="false">
+              <button class="clear-url" id="clear-url" type="button" aria-label="Limpar URL">×</button>
+            </div>
+
+            <div class="section-rule"></div>
+            <div class="panel-heading mode-heading">
+              <div><span class="step-label">02 / ALCANCE</span><h2>O que pretendes clonar?</h2></div>
+            </div>
+            <div class="mode-grid">
+              <label class="mode-card selected" data-mode-card="page">
+                <input type="radio" name="mode" value="page" checked>
+                <span class="mode-radio"></span>
+                <span class="mode-icon">▤</span>
+                <span class="mode-title">Apenas esta página</span>
+                <span class="mode-description">Guarda o URL indicado e os recursos que utiliza.</span>
+                <span class="mode-tag">RÁPIDO</span>
+              </label>
+              <label class="mode-card" data-mode-card="site">
+                <input type="radio" name="mode" value="site">
+                <span class="mode-radio"></span>
+                <span class="mode-icon">▦</span>
+                <span class="mode-title">Site completo</span>
+                <span class="mode-description">Percorre as páginas internas do mesmo domínio.</span>
+                <span class="mode-tag">CRAWLER</span>
+              </label>
+            </div>
+
+            <div class="advanced" id="advanced-options" hidden>
+              <div class="advanced-heading"><span>Limites do crawler</span><span class="advanced-note">AJUSTÁVEIS</span></div>
+              <div class="advanced-grid">
+                <label class="field-group"><span>Máximo de páginas</span><select name="maxPages"><option value="25">25 páginas</option><option value="50" selected>50 páginas</option><option value="100">100 páginas</option><option value="250">250 páginas</option></select></label>
+                <label class="field-group"><span>Profundidade máxima</span><select name="maxDepth"><option value="1">1 nível</option><option value="2">2 níveis</option><option value="3" selected>3 níveis</option><option value="5">5 níveis</option><option value="10">10 níveis</option></select></label>
+              </div>
+              <p class="hint">A profundidade é contada a partir da página inicial. Só são percorridos links do mesmo domínio.</p>
+            </div>
+
+            <div class="notice"><span class="notice-icon">i</span><span>O SiteMirror arquiva conteúdo público. Não contorna logins, paywalls ou outras protecções de acesso.</span></div>
+            <button class="primary-button" id="start-button" type="submit"><span>Iniciar clonagem</span><span class="button-arrow">↗</span></button>
+          </form>
+        </div>
+
+        <aside class="side-column">
+          <div class="panel info-panel">
+            <span class="step-label">O QUE É INCLUÍDO</span>
+            <h3>Uma cópia mais completa.</h3>
+            <ul class="asset-list">
+              <li><span class="asset-icon">◈</span><span><b>Estilos e scripts</b><small>CSS, JavaScript e módulos</small></span><span class="asset-check">✓</span></li>
+              <li><span class="asset-icon">▧</span><span><b>Imagens e media</b><small>SVG, imagens, vídeo e áudio</small></span><span class="asset-check">✓</span></li>
+              <li><span class="asset-icon">Aa</span><span><b>Tipografia</b><small>Fontes locais e webfonts</small></span><span class="asset-check">✓</span></li>
+              <li><span class="asset-icon">⌘</span><span><b>Referências locais</b><small>Links e dependências CSS</small></span><span class="asset-check">✓</span></li>
+            </ul>
+            <div class="info-foot"><span class="pulse-dot"></span> Chromium headless · Renderização real</div>
+          </div>
+          <div class="panel limits-panel">
+            <span class="step-label">NOTA TÉCNICA</span>
+            <p>Sites com autenticação, conteúdo carregado por APIs privadas ou funcionalidades de servidor podem não funcionar integralmente numa cópia estática.</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="progress-section" id="progress-section" hidden>
+        <div class="progress-top">
+          <div><span class="step-label">03 / A PROCESSAR</span><h2 id="progress-title">A preparar clonagem…</h2><p id="progress-subtitle">O navegador está a iniciar.</p></div>
+          <span class="status-pill" id="status-pill"><i></i> EM CURSO</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="stats-grid">
+          <div class="stat"><span>PÁGINAS</span><strong id="stat-pages">0</strong></div>
+          <div class="stat"><span>FICHEIROS</span><strong id="stat-assets">0</strong></div>
+          <div class="stat"><span>TRANSFERIDO</span><strong id="stat-size">0 MB</strong></div>
+          <div class="stat"><span>ESTADO</span><strong id="stat-status">A iniciar</strong></div>
+        </div>
+        <div class="log-panel"><div class="log-heading"><span>ACTIVIDADE</span><span class="live-label"><i></i> LIVE</span></div><div id="log-list" class="log-list"><div class="log-empty">À espera de actividade…</div></div></div>
+        <div class="result-actions" id="result-actions" hidden>
+          <a class="primary-button download-button" id="download-link" href="#"><span>Descarregar ZIP</span><span class="button-arrow">↓</span></a>
+          <a class="secondary-button" id="preview-link" href="#" target="_blank" rel="noopener">Pré-visualizar cópia ↗</a>
+        </div>
+      </section>
+
+      <section class="history-section">
+        <div class="history-heading"><div><span class="step-label">ARQUIVO LOCAL</span><h2>Clonagens recentes</h2></div><button id="refresh-history" class="text-button" type="button">Actualizar ↻</button></div>
+        <div id="history-list" class="history-list"><div class="history-empty">Ainda não existem clonagens.</div></div>
+      </section>
+    </main>
+    <footer><span>SiteMirror <span class="footer-muted">· Uma ferramenta local de arquivo web</span></span><span>Os ficheiros permanecem no teu computador.</span></footer>
+  </div>
+</body>
+</html>

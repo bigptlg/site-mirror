@@ -1,0 +1,23 @@
+{
+  "name": "site-mirror",
+  "version": "1.0.1",
+  "private": true,
+  "description": "Aplicação local para arquivar páginas e sites públicos com os seus recursos estáticos.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.18.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check src/clone.js && node --check src/security.js && node --check public/app.js && node scripts/check-runtime-bridge.js"
+  },
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "cheerio": "^1.1.2",
+    "express": "^5.1.0",
+    "ipaddr.js": "^2.2.0",
+    "playwright": "^1.56.1",
+    "robots-parser": "^3.0.1"
+  }
+}
